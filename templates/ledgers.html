@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}我的帳本{% endblock %}
+
+{% block content %}
+<h2>我的帳本</h2>
+<nav><a href="/ledgers/new">+ 新增帳本</a></nav>
+<ul>
+{% for ledger in ledgers %}
+<li><a href="/ledger/{{ ledger[0] }}">{{ ledger[1] }}</a></li>
+{% endfor %}
+</ul>
+
+{% endblock %}

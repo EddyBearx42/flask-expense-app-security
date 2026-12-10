@@ -1,0 +1,18 @@
+# 機密
+.env
+
+# 可重建,虛擬環境 (上傳 requirements.txt 即可)
+.venv 
+
+# 系統檔
+
+# .py 編譯成 bytecode (.pyc) (Python 自動產生)
+__pycache__
+# 紀錄資料夾檔名(macOS Finder 自動產生), 上傳可能洩漏未上傳檔案的資訊
+.DS_Store
+
+
+# 用戶資料
+app.db
+static/uploads/*
+!static/uploads/.gitkeep

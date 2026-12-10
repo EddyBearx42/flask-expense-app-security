@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ledger[1] }}{% endblock %}
+
+{% block content %}
+<h2>帳本名稱:  {{ledger[1]}}</h2>
+
+{# 顯示 flash 訊息（紅字錯誤提示）#}
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for msg in messages %}
+        <p style="color: red;">{{ msg }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+
+<ul>
+    {% for entry in entries %}
+    <li>{{ entry[2] }} : {{ entry[3] }} 元
+        {% if entry[4] %}
+            {% set receipt_url = url_for('static', filename='uploads/' ~ entry[4]) %}
+            <a href="{{ receipt_url }}" target="_blank" rel="noopener"
+                style="display: block; width: fit-content; margin-top: 8px;">
+                <img src="{{ receipt_url }}" alt="收據"
+                    style="max-width: 100px; height: auto; display: block; margin-top: 8px;">
+            </a>
+    {% endif %}
+        <form method="post" action="/entry/{{ entry[0] }}/receipt" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="file" name="receipt">
+            <button type="submit">上傳收據</button>
+        </form>
+
+         <form method="post" action="/entry/{{ entry[0] }}/delete">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="delete">刪除項目</buttion>
+        </form>
+
+    </li>
+    {% endfor %}
+</ul>
+<form method="post" action="/ledger/{{ ledger[0] }}/add">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p>項目:</p><input type="text" name="item"></input>
+    <p>金額:</p><input type="number" name="amount"></input>
+    <p></p>
+    <button type="submit">新增</button>
+</form>
+{% endblock %}
+
